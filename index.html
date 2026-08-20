@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TradeX Pro - Real Stock Market Platform</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Chart.js for High Performance Canvas Financial Charts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- ========================================== -->
+    <!-- 1. MODERN LOGIN SCREEN (GMAIL & PASSWORD) -->
+    <!-- ========================================== -->
+    <div id="loginScreen" class="screen-overlay">
+        <div class="login-card">
+            <div class="login-brand">
+                <div class="bull-logo">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 14L9 9L13 13L20 6" stroke="#00E676" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M20 6H15M20 6V11" stroke="#00E676" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M3 18L7 14L10 17L15 12" stroke="#FF1744" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>
+                    </svg>
+                </div>
+                <h1>TradeX <span>PRO</span></h1>
+                <p>Next-Generation Real Money Stock Trading Platform</p>
+            </div>
+            
+            <form id="loginForm" onsubmit="handleLogin(event)">
+                <div class="input-group">
+                    <label>Gmail / Email Address</label>
+                    <input type="email" id="loginEmail" value="trader@gmail.com" required placeholder="user@gmail.com">
+                </div>
+                <div class="input-group">
+                    <label>Password</label>
+                    <input type="password" id="loginPassword" value="••••••••••••" required>
+                </div>
+                <div class="login-actions">
+                    <button type="submit" class="btn btn-primary btn-glow">🚀 Secure Sign In</button>
+                    <button type="button" onclick="handleDemoLogin()" class="btn btn-secondary">⚡ 1-Click Quick Demo Login</button>
+                </div>
+            </form>
+            <div class="security-badge">🔒 256-Bit Encrypted Live Market Environment</div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- 2. MAIN TRADEX APPLICATION CONTAINER -->
+    <!-- ========================================== -->
+    <div id="appContainer" class="app-container hidden">
+
+        <!-- TOP INDICES TICKER BANNER -->
+        <header class="top-header">
+            <div class="brand-logo" onclick="navigateTo('home')">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
+                    <path d="M4 14L9 9L13 13L20 6" stroke="#00E676" stroke-width="2.5" stroke-linecap="round"/>
+                    <path d="M20 6H15M20 6V11" stroke="#00E676" stroke-width="2.5" stroke-linecap="round"/>
+                </svg>
+                <span class="logo-name">TradeX</span>
+                <span class="pro-tag">PRO</span>
+            </div>
+
+            <!-- LIVE TICKERS -->
+            <div class="ticker-wrapper">
+                <div class="ticker-item">
+                    <span class="t-label">SENSEX</span>
+                    <span class="t-val">81,420.50</span>
+                    <span class="t-change pos">+420.30 (+0.52%)</span>
+                </div>
+                <div class="ticker-item">
+                    <span class="t-label">NIFTY 50</span>
+                    <span class="t-val">24,850.15</span>
+                    <span class="t-change pos">+145.80 (+0.59%)</span>
+                </div>
+                <div class="ticker-item">
+                    <span class="t-label">BANK NIFTY</span>
+                    <span class="t-val">52,310.80</span>
+                    <span class="t-change neg">-85.40 (-0.16%)</span>
+                </div>
+            </div>
+
+            <!-- WALLET & P&L STATS -->
+            <div class="header-stats">
+                <div class="stat-pill">
+                    <span class="lbl">Wallet Balance:</span>
+                    <span class="val highlight" id="headerWallet">₹5,00,000.00</span>
+                </div>
+                <div class="stat-pill">
+                    <span class="lbl">Real P&L:</span>
+                    <span class="val pos" id="headerPnl">+₹0.00</span>
+                </div>
+                <button class="btn btn-sm btn-accent" onclick="openAddFundsModal()">➕ Add Funds</button>
+                <button class="btn btn-sm btn-outline" onclick="handleLogout()">🚪 Logout</button>
+            </div>
+        </header>
+
+        <!-- NAVIGATION MENU BAR (TOP & BOTTOM OPTIONS) -->
+        <nav class="nav-bar">
+            <button class="nav-item active" data-tab="home" onclick="navigateTo('home')">
+                <span class="nav-icon">🏠</span> Home
+            </button>
+            <button class="nav-item" data-tab="lists" onclick="navigateTo('lists')">
+                <span class="nav-icon">📋</span> Watchlist
+            </button>
+            <button class="nav-item" data-tab="orders" onclick="navigateTo('orders')">
+                <span class="nav-icon">📦</span> Orders
+            </button>
+            <button class="nav-item" data-tab="positions" onclick="navigateTo('positions')">
+                <span class="nav-icon">⚡</span> Positions
+            </button>
+            <button class="nav-item" data-tab="holdings" onclick="navigateTo('holdings')">
+                <span class="nav-icon">💼</span> Holdings
+            </button>
+        </nav>
+
+        <!-- MAIN CONTENT AREA -->
+        <main class="main-content">
+
+            <!-- TAB 1: HOME VIEW -->
+            <section id="viewHome" class="view-section">
+                <!-- HERO SEARCH BAR -->
+                <div class="search-box-container">
+                    <div class="search-input-wrapper">
+                        <span class="search-icon">🔍</span>
+                        <input type="text" id="searchInput" placeholder="Search Company (e.g. Adani, Reliance, Tata Motors, Infosys, HDFC, Zomato...)" oninput="filterCompanies()">
+                    </div>
+                    <select id="sectorFilter" onchange="filterCompanies()">
+                        <option value="ALL">All Sectors</option>
+                        <option value="Energy">Energy / Conglomerate</option>
+                        <option value="Automobile">Automobile / EV</option>
+                        <option value="Infrastructure">Infrastructure / Ports</option>
+                        <option value="IT">Information Technology</option>
+                        <option value="Banking">Banking / Finance</option>
+                        <option value="FMCG">FMCG / Retail</option>
+                    </select>
+                </div>
+
+                <!-- TOP GAINERS & LOSERS BANNER -->
+                <div class="market-overview-grid">
+                    <div class="card overview-card">
+                        <h3>🔥 Top Market Gainers</h3>
+                        <div id="topGainersList" class="mini-stock-list"></div>
+                    </div>
+                    <div class="card overview-card">
+                        <h3>🔻 Top Market Losers</h3>
+                        <div id="topLosersList" class="mini-stock-list"></div>
+                    </div>
+                </div>
+
+                <!-- ALL COMPANIES GRID -->
+                <h2 class="section-title">🏢 Top Indian & Global Companies</h2>
+                <div id="companyGrid" class="company-grid"></div>
+            </section>
+
+            <!-- TAB 2: WATCHLIST (LISTS) VIEW -->
+            <section id="viewLists" class="view-section hidden">
+                <div class="section-header">
+                    <h2>📋 My Stock Watchlist</h2>
+                    <div class="wl-add-wrapper">
+                        <select id="addWatchlistSelect"></select>
+                        <button class="btn btn-primary" onclick="addSelectedToWatchlist()">➕ Add Stock</button>
+                    </div>
+                </div>
+                <div class="table-container">
+                    <table class="tradex-table">
+                        <thead>
+                            <tr>
+                                <th>Symbol</th>
+                                <th>Company Name</th>
+                                <th>Sector</th>
+                                <th>Current Price (₹)</th>
+                                <th>24h Change</th>
+                                <th>Market Cap</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="watchlistTableBody"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- TAB 3: ORDERS VIEW -->
+            <section id="viewOrders" class="view-section hidden">
+                <h2>📦 Executed Trade Orders</h2>
+                <p class="subtitle">Complete historical log of all buy and sell executions.</p>
+                <div class="table-container">
+                    <table class="tradex-table">
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Timestamp</th>
+                                <th>Symbol</th>
+                                <th>Type</th>
+                                <th>Qty</th>
+                                <th>Execution Price (₹)</th>
+                                <th>Total Amount (₹)</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ordersTableBody"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- TAB 4: POSITIONS VIEW -->
+            <section id="viewPositions" class="view-section hidden">
+                <h2>⚡ Active Intraday Positions</h2>
+                <div class="table-container">
+                    <table class="tradex-table">
+                        <thead>
+                            <tr>
+                                <th>Symbol</th>
+                                <th>Company</th>
+                                <th>Type</th>
+                                <th>Qty</th>
+                                <th>Avg Price (₹)</th>
+                                <th>LTP Price (₹)</th>
+                                <th>Realized P&L (₹)</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="positionsTableBody"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- TAB 5: HOLDINGS VIEW -->
+            <section id="viewHoldings" class="view-section hidden">
+                <h2>💼 Portfolio Holdings & Real Returns</h2>
+                
+                <div class="metrics-grid">
+                    <div class="card metric-card">
+                        <span class="m-label">Total Capital Invested</span>
+                        <span class="m-val" id="holdingsInvested">₹0.00</span>
+                    </div>
+                    <div class="card metric-card">
+                        <span class="m-label">Current Portfolio Value</span>
+                        <span class="m-val" id="holdingsCurrent">₹0.00</span>
+                    </div>
+                    <div class="card metric-card">
+                        <span class="m-label">Total Overall Return (P&L)</span>
+                        <span class="m-val pos" id="holdingsPnl">+₹0.00 (0.00%)</span>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table class="tradex-table">
+                        <thead>
+                            <tr>
+                                <th>Symbol</th>
+                                <th>Company</th>
+                                <th>Qty</th>
+                                <th>Avg Buy Price (₹)</th>
+                                <th>LTP Price (₹)</th>
+                                <th>Invested Amount (₹)</th>
+                                <th>Current Value (₹)</th>
+                                <th>Profit / Loss (₹)</th>
+                                <th>Return (%)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="holdingsTableBody"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- TAB 6: COMPANY DETAIL & FLOWCHART VIEW -->
+            <section id="viewDetail" class="view-section hidden">
+                <button class="btn btn-outline back-btn" onclick="navigateTo('home')">⬅️ Back to Market Overview</button>
+                
+                <!-- COMPANY HEADER -->
+                <div class="company-detail-header card">
+                    <div class="cd-title">
+                        <h1 id="cdName">Reliance Industries Ltd</h1>
+                        <span id="cdSymbol" class="badge">RELIANCE.NS</span>
+                        <span id="cdSector" class="badge-sub">Energy</span>
+                    </div>
+                    <div class="cd-price-box">
+                        <div class="price-huge" id="cdPrice">₹3,025.40</div>
+                        <div class="price-change pos" id="cdChange">+1.45% (+₹43.20)</div>
+                    </div>
+                </div>
+
+                <!-- CHART CONTROLS & TIMELINE -->
+                <div class="chart-controls-bar">
+                    <div class="control-group">
+                        <label>Chart Model / Type:</label>
+                        <button class="btn-toggle active" onclick="setChartType('candlestick', this)">🕯️ Candlesticks</button>
+                        <button class="btn-toggle" onclick="setChartType('area', this)">🌊 Area Flow</button>
+                        <button class="btn-toggle" onclick="setChartType('line', this)">📈 Line</button>
+                        <button class="btn-toggle" onclick="setChartType('bar', this)">📊 Bars</button>
+                        <button class="btn-toggle" onclick="setChartType('heikin', this)">📉 Heikin-Ashi</button>
+                    </div>
+
+                    <div class="control-group">
+                        <label>Timeframe / Lifecycle:</label>
+                        <div class="tf-pill-group">
+                            <button class="tf-btn" onclick="setTimeframe('1h', this)">1h</button>
+                            <button class="tf-btn" onclick="setTimeframe('2h', this)">2h</button>
+                            <button class="tf-btn active" onclick="setTimeframe('1D', this)">1D</button>
+                            <button class="tf-btn" onclick="setTimeframe('2D', this)">2D</button>
+                            <button class="tf-btn" onclick="setTimeframe('1M', this)">1M</button>
+                            <button class="tf-btn" onclick="setTimeframe('3M', this)">3M</button>
+                            <button class="tf-btn" onclick="setTimeframe('1Y', this)">1Y</button>
+                            <button class="tf-btn" onclick="setTimeframe('3Y', this)">3Y</button>
+                            <button class="tf-btn" onclick="setTimeframe('Lifetime', this)">Lifetime</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FINANCIAL CHART CANVAS -->
+                <div class="card chart-container-box">
+                    <canvas id="financialChartCanvas" height="420"></canvas>
+                </div>
+
+                <!-- GRID: LEFT = DEPTH, FUNDAMENTALS, RELATED & NEWS | RIGHT = BUY/SELL TERMINAL -->
+                <div class="detail-split-grid">
+                    <div class="detail-main-info">
+                        
+                        <!-- MARKET DEPTH (ORDER BOOK) -->
+                        <div class="card depth-card">
+                            <h3>📊 Market Depth (Order Book)</h3>
+                            <div class="depth-tables-flex">
+                                <div class="depth-half">
+                                    <h4 class="pos-text">🟢 BUY BIDS</h4>
+                                    <table class="depth-table" id="bidsTable">
+                                        <thead><tr><th>Orders</th><th>Qty</th><th>Price (₹)</th></tr></thead>
+                                        <tbody></tbody>
+                                    </table>
+                                </div>
+                                <div class="depth-half">
+                                    <h4 class="neg-text">🔴 SELL ASKS</h4>
+                                    <table class="depth-table" id="asksTable">
+                                        <thead><tr><th>Price (₹)</th><th>Qty</th><th>Orders</th></tr></thead>
+                                        <tbody></tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- FUNDAMENTALS -->
+                        <div class="card fund-card">
+                            <h3>🏛️ Company Fundamental Analysis</h3>
+                            <div class="fund-metrics-grid">
+                                <div class="f-box"><span class="f-lbl">Market Cap</span><span class="f-val" id="fMcap">₹20.4L Cr</span></div>
+                                <div class="f-box"><span class="f-lbl">P/E Ratio</span><span class="f-val" id="fPe">28.5</span></div>
+                                <div class="f-box"><span class="f-lbl">P/B Ratio</span><span class="f-val" id="fPb">2.4</span></div>
+                                <div class="f-box"><span class="f-lbl">Return on Equity</span><span class="f-val" id="fRoe">14.2%</span></div>
+                                <div class="f-box"><span class="f-lbl">52-Week High</span><span class="f-val pos" id="fHigh">₹3,217.90</span></div>
+                                <div class="f-box"><span class="f-lbl">52-Week Low</span><span class="f-val neg" id="fLow">₹2,220.30</span></div>
+                            </div>
+                        </div>
+
+                        <!-- RELATED COMPANIES -->
+                        <div class="card related-card">
+                            <h3>🔗 Related Companies in Sector</h3>
+                            <div id="relatedCompaniesGrid" class="related-grid"></div>
+                        </div>
+
+                        <!-- NEWS FEED -->
+                        <div class="card news-card">
+                            <h3>📰 Company News & Profit/Loss Impact</h3>
+                            <div id="newsFeedList" class="news-list"></div>
+                        </div>
+                    </div>
+
+                    <!-- RIGHT PANEL: TRADE TERMINAL -->
+                    <div class="trade-terminal-panel">
+                        <div class="card terminal-card">
+                            <h3>⚡ Real Trade Terminal</h3>
+
+                            <div class="tab-selector-sub">
+                                <button class="sub-tab active" id="tabDelivery" onclick="setProductType('CNC', this)">Delivery (CNC)</button>
+                                <button class="sub-tab" id="tabIntraday" onclick="setProductType('MIS', this)">Intraday (MIS)</button>
+                            </div>
+
+                            <div class="input-group">
+                                <label>Quantity of Stock</label>
+                                <input type="number" id="tradeQtyInput" value="10" min="1" max="10000" oninput="calculateTradeTotal()">
+                            </div>
+
+                            <div class="price-breakdown-box">
+                                <div class="row"><span class="lbl">1 Stock Price:</span><span class="val" id="termSinglePrice">₹3,025.40</span></div>
+                                <div class="row highlight-row"><span class="lbl">Total Cost:</span><span class="val" id="termTotalCost">₹30,254.00</span></div>
+                                <div class="row"><span class="lbl">Available Wallet:</span><span class="val" id="termWallet">₹5,00,000.00</span></div>
+                            </div>
+
+                            <div class="trade-btn-grid">
+                                <button class="btn btn-buy" onclick="executeTrade('BUY')">🟢 BUY SHARES</button>
+                                <button class="btn btn-sell" onclick="executeTrade('SELL')">🔴 SELL SHARES</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+        </main>
+
+        <!-- BOTTOM MOBILE NAVIGATION OPTIONS -->
+        <nav class="bottom-nav">
+            <button class="b-nav-item active" data-tab="home" onclick="navigateTo('home')">🏠<br>Home</button>
+            <button class="b-nav-item" data-tab="lists" onclick="navigateTo('lists')">📋<br>Watchlist</button>
+            <button class="b-nav-item" data-tab="orders" onclick="navigateTo('orders')">📦<br>Orders</button>
+            <button class="b-nav-item" data-tab="positions" onclick="navigateTo('positions')">⚡<br>Positions</button>
+            <button class="b-nav-item" data-tab="holdings" onclick="navigateTo('holdings')">💼<br>Holdings</button>
+        </nav>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- ADD FUNDS MODAL -->
+    <!-- ========================================== -->
+    <div id="addFundsModal" class="modal-backdrop hidden">
+        <div class="modal-card">
+            <h3>💵 Add Capital to Wallet</h3>
+            <p>Select or enter amount to deposit into your TradeX balance:</p>
+            <div class="funds-preset-grid">
+                <button class="btn btn-outline" onclick="setFundInput(10000)">+₹10,000</button>
+                <button class="btn btn-outline" onclick="setFundInput(50000)">+₹50,000</button>
+                <button class="btn btn-outline" onclick="setFundInput(100000)">+₹1,00,000</button>
+            </div>
+            <div class="input-group" style="margin-top:15px;">
+                <label>Custom Amount (₹)</label>
+                <input type="number" id="customFundInput" value="50000" min="1000">
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-primary" onclick="confirmAddFunds()">Confirm Deposit</button>
+                <button class="btn btn-secondary" onclick="closeAddFundsModal()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION CONTAINER -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
